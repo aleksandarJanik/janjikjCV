@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+
+const title = `${profile.name} · ${profile.role}`;
+const description = profile.summary;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0f1b2d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: profile.name,
+      jobTitle: profile.role,
+      address: { '@type': 'PostalAddress', addressLocality: 'Skopje', addressCountry: 'MK' },
+      sameAs: [profile.linkedin],
+    })} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

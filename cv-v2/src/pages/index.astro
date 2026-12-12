@@ -1,0 +1,251 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { profile, stats, skills, experience, projects, education, leadership } from '../data/profile';
+import portrait from '../assets/portrait.webp';
+import tcgbulk from '../assets/tcgbulk.png';
+import sellpokecodes from '../assets/sellpokecodes.png';
+
+const shots: Record<string, ImageMetadata> = { tcgbulk, sellpokecodes };
+const year = new Date().getFullYear();
+---
+<Base>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="wrap nav__inner">
+      <a href="#top" class="brand" aria-label="Back to top"><span class="brand__mark">AJ</span>{profile.name}</a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__text reveal">
+          <p class="pill"><span class="dot"></span>{profile.availability}</p>
+          <h1>{profile.name}</h1>
+          <p class="hero__role">{profile.role}</p>
+          <p class="hero__headline">{profile.headline}</p>
+          <p class="hero__summary">{profile.summary}</p>
+          <div class="cta">
+            <a class="btn btn--primary" href={profile.cvFile} download>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+              Download CV
+            </a>
+            <a class="btn" href={`mailto:${profile.email}`}>Get in touch</a>
+            <a class="btn btn--ghost" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a>
+          </div>
+          <p class="hero__meta">📍 {profile.location}</p>
+        </div>
+        <div class="hero__photo reveal">
+          <Image src={portrait} alt={`Portrait of ${profile.name}`} width={520} height={520} densities={[1, 2]} quality={82} loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="stats reveal">
+          {stats.map((s) => (
+            <li><strong>{s.value}</strong><span>{s.label}</span></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Selected work</p>
+          <h2>Products I’ve built and run in production</h2>
+        </header>
+
+        <div class="projects">
+          {projects.map((p) => (
+            <article class={`project reveal ${p.image ? 'project--feature' : ''}`}>
+              {p.image && (
+                <a class="project__shot" href={p.url!} target="_blank" rel="noopener" aria-label={`Visit ${p.name}`}>
+                  <Image src={shots[p.image]} alt={`${p.name} website screenshot`} width={900} densities={[1, 2]} />
+                </a>
+              )}
+              <div class="project__body">
+                <div class="project__top">
+                  <h3>{p.name}</h3>
+                  <span class="muted small">{p.period}</span>
+                </div>
+                <p class="project__tagline">{p.tagline} · <span class="accent">{p.role}</span></p>
+                <ul class="bullets">
+                  {p.points.map((pt) => <li>{pt}</li>)}
+                </ul>
+                <ul class="tags" aria-label="Tech stack">
+                  {p.stack.map((t) => <li>{t}</li>)}
+                </ul>
+                {p.url && (
+                  <a class="link" href={p.url} target="_blank" rel="noopener">Visit {new URL(p.url).hostname} ↗</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section--alt" id="experience">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Experience</p>
+          <h2>Where I’ve worked</h2>
+        </header>
+        <ol class="timeline">
+          {experience.map((e) => (
+            <li class="timeline__item reveal">
+              <div class="timeline__when">{e.period}</div>
+              <div class="timeline__card">
+                <h3>{e.role}</h3>
+                <p class="muted">
+                  <a href={e.url} target="_blank" rel="noopener">{e.company}</a> · {e.place}
+                </p>
+                <ul class="bullets">
+                  {e.points.map((pt) => <li>{pt}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Skills</p>
+          <h2>The stack I work in every day</h2>
+        </header>
+        <div class="skills">
+          {skills.map((g) => (
+            <div class="skill-card reveal">
+              <h3>{g.group}</h3>
+              <ul class="tags tags--lg">
+                {g.items.map((s) => <li>{s}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section--alt" id="education">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow">Education</p>
+          <h2>Education & leadership</h2>
+        </header>
+        <div class="edu">
+          {education.map((ed) => (
+            <article class="edu__item reveal">
+              <span class="muted small">{ed.period}</span>
+              <h3>{ed.title}</h3>
+              <p class="muted">
+                {ed.url ? <a href={ed.url} target="_blank" rel="noopener">{ed.school}</a> : ed.school} · {ed.place}
+              </p>
+              {ed.note && <p class="badge">{ed.note}</p>}
+            </article>
+          ))}
+          <article class="edu__item edu__item--lead reveal">
+            <span class="muted small">2017 – 2019</span>
+            <h3>Student representative</h3>
+            <p>{leadership}</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact__inner reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let’s build something dependable together</h2>
+        <p class="contact__lead">
+          I’m looking for full-stack roles where I can own features end to end, contribute to architecture
+          and help ship software that real users rely on. The quickest way to reach me is email.
+        </p>
+        <div class="contact__actions">
+          <a class="btn btn--primary btn--lg" href={`mailto:${profile.email}`}>{profile.email}</a>
+          <button class="btn btn--lg copy" type="button" data-copy={profile.email}>Copy email</button>
+        </div>
+        <ul class="contact__links">
+          <li><a href={profile.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
+          <li><a href={profile.cvFile} download>CV (PDF) ↓</a></li>
+          <li>{profile.location}</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">© {year} {profile.name}</div>
+  </footer>
+
+  <script>
+    // Theme toggle
+    const root = document.documentElement;
+    document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      localStorage.setItem('theme', next);
+    });
+
+    // Copy email
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy!);
+          const label = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => (btn.textContent = label), 1800);
+        } catch {
+          location.href = `mailto:${btn.dataset.copy}`;
+        }
+      });
+    });
+
+    // Reveal on scroll (content stays visible if JS or IntersectionObserver is unavailable)
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      root.classList.add('js-reveal');
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+
+    // Highlight the current section in the nav
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.nav__links a')];
+    const spy = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.classList.toggle('active', a.hash === `#${e.target.id}`));
+      }),
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    document.querySelectorAll('main section[id]').forEach((s) => spy.observe(s));
+  </script>
+</Base>
