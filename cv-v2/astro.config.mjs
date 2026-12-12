@@ -9,5 +9,6 @@ const site = (process.env.SITE_URL || process.env.URL || 'http://localhost:4321'
 export default defineConfig({
   site,
   trailingSlash: 'ignore',
+  build: { inlineStylesheets: 'always' },
   integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
 });

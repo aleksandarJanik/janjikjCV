@@ -1,3 +1,9 @@
+import tcgOverview from '../assets/projects/tcgbulk-overview.webp';
+import tcgBuyers from '../assets/projects/tcgbulk-buyers.webp';
+import tcgLibrary from '../assets/projects/tcgbulk-library.webp';
+import spcHome from '../assets/projects/sellpokecodes-home.png';
+import spcSell from '../assets/projects/sellpokecodes-sell.png';
+
 // Single source of truth for the site's content.
 // Edit text here; the page components only handle layout.
 
@@ -18,7 +24,7 @@ export const profile = {
 
 export const stats = [
   { value: '6+', label: 'years building production software' },
-  { value: '3', label: 'live marketplace & e-commerce products' },
+  { value: '100k+', label: 'downloads on a product I helped build' },
   { value: 'Web + Mobile', label: 'web, iOS and Android from one TypeScript stack' },
   { value: '10.00', label: 'GPA, Master’s at FINKI' },
 ];
@@ -73,42 +79,78 @@ export const experience = [
   },
 ];
 
+export type ProjectLink = { label: string; href: string; kind: 'web' | 'app' | 'android' | 'ios' };
+
 export const projects = [
   {
     name: 'TCG Bulk',
     tagline: 'Reverse marketplace for trading cards',
     period: 'Oct 2021 – Present',
-    url: 'https://tcgbulk.com/',
-    image: 'tcgbulk',
     role: 'Led end-to-end development',
-    points: [
-      'Customer web and mobile app (web, Android, iOS), public SSR website, admin workflows and the NestJS backend.',
-      'Multi-stage workflows for bulk cards, singles, sealed products and collection evaluations: buyer matching, budgets, shipping, tracking, disputes, refunds and seller payouts.',
-      'JWT and social auth, refresh tokens, role-based access, email and SMS 2FA, rate limiting and protected admin operations.',
-      'Redis caching and real-time messaging, OpenSearch catalog search, external TCG data sync, and Stripe, shipment tracking, email, SMS, push and cloud-storage integrations.',
-      'Containerized and operated with Docker, Nginx, MongoDB replica sets, Redis, OpenSearch and Prometheus/Grafana.',
+    summary:
+      'An international marketplace that connects collectors with verified buyers and stores. Buyers set their own rates, budgets and acceptance criteria; sellers submit bulk cards, singles and sealed products. Live on the web, Android and iOS.',
+    // Set to e.g. { value: '10,000+', label: 'Google Play downloads' } once confirmed.
+    metric: null as null | { value: string; label: string },
+    gallery: [
+      { src: tcgOverview, alt: 'TCG Bulk on phone, laptop and tablet: bulk buyers list and TCG library' },
+      { src: tcgBuyers, alt: 'TCG Bulk bulk buyers marketplace with buyer cards, ratings and rates' },
+      { src: tcgLibrary, alt: 'TCG Bulk card library with game filters and market prices' },
     ],
-    stack: ['Angular', 'Ionic', 'NestJS', 'MongoDB', 'Redis', 'OpenSearch', 'Stripe', 'Docker'],
+    links: [
+      { label: 'Website', href: 'https://tcgbulk.com/', kind: 'web' },
+      { label: 'Web app', href: 'https://app.tcgbulk.com/', kind: 'app' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.tcg.bulk', kind: 'android' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/tcg-bulk/id1661146827', kind: 'ios' },
+    ] as ProjectLink[],
+    points: [
+      'Customer web and mobile app, public SSR website, admin dashboard and the NestJS backend.',
+      'Multi-stage workflows for bulk, singles, sealed products and collection evaluations: buyer matching, budgets, shipping, tracking, disputes, refunds and seller payouts.',
+      'Digital card binder with real-time pricing and collection valuation, plus CSV import for large card lists.',
+      'JWT and social auth, refresh tokens, role-based access, email and SMS 2FA, rate limiting and protected admin operations.',
+      'Stripe and PayPal payments, shipment tracking, email, SMS, push notifications, in-app messaging and cloud storage.',
+    ],
+    challenges: [
+      'Migrated catalog search to OpenSearch for faster, more scalable search, with bulk indexing and synchronization.',
+      'Optimized large-volume data operations with MongoDB bulk writes and cut repeat queries with Redis caching.',
+      'Made external card-data sync reliable with retries, persistent error tracking and admin tools for manual reindexing and recovery.',
+      'Ran it in production with Docker, Nginx, MongoDB replica sets and Prometheus/Grafana monitoring.',
+    ],
+    stack: ['Angular', 'Ionic', 'TypeScript', 'RxJS', 'NestJS', 'MongoDB', 'Redis', 'OpenSearch', 'Stripe', 'PayPal', 'Docker'],
   },
   {
     name: 'Sell Poke Codes',
-    tagline: 'Marketplace for Pokémon digital codes',
+    tagline: 'Marketplace for Pokémon TCG Live codes',
     period: 'Jun 2022 – Present',
-    url: 'https://sellpokecodes.com/',
-    image: 'sellpokecodes',
     role: 'Full-stack development',
-    points: [
-      'Web, mobile, backend and admin features for authentication, catalog, cart, checkout, order processing, inventory, promotions and site content.',
-      'Built the production product and supported its deployment and ongoing development.',
+    summary:
+      'Users submit unused Pokémon TCG Live codes, see current buying rates, track their submissions and get paid. Available on the web, Android and iOS.',
+    metric: { value: '100,000+', label: 'Google Play downloads' } as null | { value: string; label: string },
+    gallery: [
+      { src: spcHome, alt: 'Sell Poke Codes website homepage with app store buttons and phone preview' },
+      { src: spcSell, alt: 'Sell Poke Codes sell page listing code sets with buying rates' },
     ],
-    stack: ['Angular', 'Ionic', 'NestJS', 'MongoDB'],
+    links: [
+      { label: 'Website', href: 'https://sellpokecodes.com/', kind: 'web' },
+      { label: 'Web app', href: 'https://app.sellpokecodes.com/', kind: 'app' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=sell.poke.codes', kind: 'android' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/sell-poke-codes/id1496548829', kind: 'ios' },
+    ] as ProjectLink[],
+    points: [
+      'Public website, web app, iOS and Android apps, admin dashboard and backend services.',
+      'Code submission by QR scan or paste, organized automatically by set and price.',
+      'Searchable catalog, buying rates, inventory, promotions and order processing.',
+      'Submission tracking, email notifications and PayPal payout workflows.',
+    ],
+    challenges: [] as string[],
+    stack: ['Angular', 'Ionic', 'TypeScript', 'RxJS', 'NestJS', 'MongoDB', 'PayPal'],
   },
+];
+
+export const smallProjects = [
   {
     name: 'Voltix',
     tagline: 'Computer hardware e-commerce platform',
     period: 'Nov 2025 – Present',
-    url: null,
-    image: null,
     role: 'Storefront & admin development',
     points: [
       'Customer storefront and admin covering catalog, auth, cart, checkout, orders, inventory, promotions, search, filtering and multilingual content.',
@@ -120,12 +162,8 @@ export const projects = [
     name: 'Teacher Assistant App',
     tagline: 'Master’s project · digital teacher notebook',
     period: 'Jul 2020 – Mar 2021',
-    url: null,
-    image: null,
     role: 'Design & development',
-    points: [
-      'Create tests, assign homework, maintain student portfolios and automate recurring classroom processes.',
-    ],
+    points: ['Create tests, assign homework, maintain student portfolios and automate recurring classroom processes.'],
     stack: ['Web app', 'EdTech'],
   },
 ];

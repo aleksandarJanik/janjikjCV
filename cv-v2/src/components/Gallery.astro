@@ -1,0 +1,50 @@
+---
+// Swipeable image gallery: main image, arrows, thumbnails, and a full-screen view on click.
+// No autoplay: the visitor controls the pace.
+import { Image, getImage } from 'astro:assets';
+
+interface Props {
+  name: string;
+  images: { src: ImageMetadata; alt: string }[];
+  eager?: boolean;
+}
+
+const { name, images, eager = false } = Astro.props;
+
+// Larger versions for the full-screen view.
+const full = await Promise.all(images.map((img) => getImage({ src: img.src, width: 1600, format: 'webp' })));
+const many = images.length > 1;
+---
+<div class="gallery" data-gallery>
+  <div class="gallery__stage">
+    <div class="gallery__track" tabindex="0" role="group" aria-roledescription="carousel" aria-label={`${name} screenshots`}>
+      {images.map((img, i) => (
+        <button
+          class="gallery__slide"
+          type="button"
+          data-full={full[i].src}
+          data-alt={img.alt}
+          aria-label={`Open image ${i + 1} of ${images.length} full screen: ${img.alt}`}
+        >
+          <Image src={img.src} alt={img.alt} widths={[480, 720, 960, 1280]} sizes="(max-width: 960px) calc(100vw - 4rem), 620px" loading={eager && i === 0 ? 'eager' : 'lazy'} />
+        </button>
+      ))}
+    </div>
+    {many && (
+      <>
+        <button class="gallery__nav gallery__nav--prev" type="button" aria-label="Previous image" data-dir="-1">‹</button>
+        <button class="gallery__nav gallery__nav--next" type="button" aria-label="Next image" data-dir="1">›</button>
+        <span class="gallery__count" aria-hidden="true"><span data-current>1</span> / {images.length}</span>
+      </>
+    )}
+  </div>
+  {many && (
+    <div class="gallery__thumbs" role="tablist" aria-label={`${name} image thumbnails`}>
+      {images.map((img, i) => (
+        <button class="gallery__thumb" type="button" role="tab" aria-selected={i === 0 ? 'true' : 'false'} aria-label={`Show image ${i + 1}`} data-index={i}>
+          <Image src={img.src} alt="" width={160} densities={[1, 2]} />
+        </button>
+      ))}
+    </div>
+  )}
+</div>
