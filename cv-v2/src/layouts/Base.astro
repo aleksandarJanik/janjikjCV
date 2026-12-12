@@ -1,0 +1,128 @@
+---
+import '../styles/global.css';
+import { profile, seo, skills } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title = seo.title, description = seo.description, noindex = false } = Astro.props;
+
+const site = Astro.site!;
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(seo.ogImage, site).href;
+const portrait = new URL(seo.portrait, site).href;
+const personId = new URL('/#person', site).href;
+
+// Structured data: tells search engines this is the profile page of a person,
+// which is what powers name searches and knowledge-panel style results.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': new URL('/#profilepage', site).href,
+      url: canonical,
+      name: title,
+      description,
+      inLanguage: 'en',
+      dateModified: new Date().toISOString().slice(0, 10),
+      mainEntity: { '@id': personId },
+    },
+    {
+      '@type': 'Person',
+      '@id': personId,
+      name: profile.name,
+      alternateName: profile.alternateNames,
+      givenName: 'Aleksandar',
+      familyName: 'Janjikj',
+      jobTitle: profile.role,
+      description: profile.summary,
+      url: new URL('/', site).href,
+      image: portrait,
+      email: `mailto:${profile.email}`,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Skopje',
+        addressCountry: 'MK',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Faculty of Computer Science and Engineering (FINKI), Ss. Cyril and Methodius University in Skopje',
+        url: 'https://finki.ukim.mk/en',
+      },
+      knowsAbout: skills.flatMap((g) => g.items),
+      knowsLanguage: ['en', 'mk'],
+      sameAs: [profile.linkedin],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': new URL('/#website', site).href,
+      url: new URL('/', site).href,
+      name: profile.name,
+      inLanguage: 'en',
+      publisher: { '@id': personId },
+    },
+  ],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={profile.name} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+    />
+
+    <!-- Open Graph (LinkedIn, Facebook, Slack, WhatsApp, Viber previews) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={seo.locale} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.ogImageAlt} />
+    <meta property="profile:first_name" content="Aleksandar" />
+    <meta property="profile:last_name" content="Janjikj" />
+
+    <!-- X / Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={seo.ogImageAlt} />
+
+    <!-- Icons & app metadata -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1422" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+
+    <script is:inline>
+      // Apply the saved or system theme before first paint to avoid a flash.
+      const saved = localStorage.getItem('theme');
+      const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
