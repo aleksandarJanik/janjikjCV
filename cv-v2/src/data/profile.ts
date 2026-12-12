@@ -1,6 +1,4 @@
-import mlOverview from '../assets/projects/mylumina-overview.webp';
-import mlScreens1 from '../assets/projects/mylumina-screens-1.webp';
-import mlScreens2 from '../assets/projects/mylumina-screens-2.webp';
+import mlCover from '../assets/projects/mylumina-cover.webp';
 import tcgOverview from '../assets/projects/tcgbulk-overview.webp';
 import tcgBuyers from '../assets/projects/tcgbulk-buyers.webp';
 import tcgLibrary from '../assets/projects/tcgbulk-library.webp';
@@ -111,9 +109,7 @@ export const projects = [
       'An iOS and Android app where people read heritage texts and listen to them as narration, even with the phone locked, plus an admin portal for publishing content. Built for a client in Switzerland.',
     metric: null as null | { value: string; label: string },
     gallery: [
-      { src: mlOverview, alt: 'My Lumina design: ten app screens including sign-in, home, library, reader, audio player and subscription' },
-      { src: mlScreens1, alt: 'My Lumina screens: welcome and login, home, library, search and book details' },
-      { src: mlScreens2, alt: 'My Lumina screens: reading mode, reading settings, audio narration, subscription and profile' },
+      { src: mlCover, alt: 'My Lumina: an open book with a bookmark above an audio waveform and play button' },
     ],
     links: [] as ProjectLink[],
     points: [
