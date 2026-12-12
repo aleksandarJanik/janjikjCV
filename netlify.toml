@@ -1,0 +1,10 @@
+# Netlify: build and deploy the new site in cv-v2/ (the old site in ajwebsite/ is kept for reference).
+# A base directory set here overrides the one in the Netlify UI; the rest of the
+# configuration (headers, Node version) lives in cv-v2/netlify.toml.
+[build]
+  base = "cv-v2"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
