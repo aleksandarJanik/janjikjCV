@@ -12,8 +12,8 @@ const root = new URL('..', import.meta.url);
 const pub = (f) => new URL(`public/${f}`, root).pathname;
 
 // Portrait
-await sharp(new URL('src/assets/portrait.webp', root).pathname)
-  .resize(800, 800).jpeg({ quality: 82, mozjpeg: true }).toFile(pub('aleksandar-janjikj.jpg'));
+await sharp(new URL('src/assets/portrait.jpg', root).pathname)
+  .resize(460, 460).jpeg({ quality: 82, mozjpeg: true }).toFile(pub('aleksandar-janjikj.jpg'));
 
 // Icons from the SVG favicon
 const svg = await readFile(pub('favicon.svg'));
