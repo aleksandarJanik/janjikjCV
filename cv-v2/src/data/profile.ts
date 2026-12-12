@@ -1,3 +1,6 @@
+import mlOverview from '../assets/projects/mylumina-overview.webp';
+import mlScreens1 from '../assets/projects/mylumina-screens-1.webp';
+import mlScreens2 from '../assets/projects/mylumina-screens-2.webp';
 import tcgOverview from '../assets/projects/tcgbulk-overview.webp';
 import tcgBuyers from '../assets/projects/tcgbulk-buyers.webp';
 import tcgLibrary from '../assets/projects/tcgbulk-library.webp';
@@ -14,12 +17,12 @@ export const profile = {
   email: 'aleksandar.janik34@gmail.com',
   linkedin: 'https://www.linkedin.com/in/aleksandar-janjikj-0709a0161/',
   cvFile: '/Aleksandar-Janjikj-CV.pdf',
-  availability: 'Open to new full-stack roles',
+  availability: 'Building My Lumina · open to new roles',
   // Other spellings people search for (Cyrillic and without the "j").
   alternateNames: ['Aleksandar Janjik', 'Александар Јањиќ'],
   headline: 'I build production web and mobile products, from the database to deployment.',
   summary:
-    'Full-stack software engineer with 6+ years of experience delivering marketplace and e-commerce systems with TypeScript, Angular, Ionic, NestJS, MongoDB, Redis and OpenSearch. I am comfortable working directly with clients and owning features from architecture through deployment and production support.',
+    'Full-stack software engineer with 6+ years of experience delivering marketplace and e-commerce systems with TypeScript, Angular, Ionic, NestJS, MongoDB, Redis and OpenSearch. I am comfortable working directly with clients and owning features from architecture through deployment and production support. Right now I am the sole developer of My Lumina, an iOS and Android reading and audio-narration app.',
 };
 
 export const stats = [
@@ -32,19 +35,35 @@ export const stats = [
 export const skills = [
   {
     group: 'Frontend',
-    items: ['TypeScript', 'JavaScript', 'Angular', 'Ionic', 'Vue.js', 'NGXS', 'HTML', 'CSS', 'Responsive design'],
+    items: ['TypeScript', 'JavaScript', 'Angular', 'Angular Material', 'RxJS', 'Vue.js', 'NGXS', 'HTML', 'CSS', 'Responsive design'],
+  },
+  {
+    group: 'Mobile',
+    items: ['Ionic', 'Capacitor', 'Native plugins', 'Java (Android Media3)', 'Swift (AVFoundation)', 'Google & Apple sign-in', 'Background audio'],
   },
   {
     group: 'Backend & data',
-    items: ['NestJS', 'Node.js', 'REST APIs', 'WebSockets', 'MongoDB', 'SQL', 'Redis', 'OpenSearch'],
+    items: ['NestJS', 'Node.js', 'REST APIs', 'WebSockets', 'MongoDB', 'PostgreSQL', 'Drizzle', 'Zod', 'Redis', 'OpenSearch'],
   },
   {
     group: 'Platform & delivery',
-    items: ['Docker', 'Nginx', 'Git', 'Capacitor', 'Stripe', 'Auth & 2FA', 'Prometheus / Grafana'],
+    items: ['Docker', 'Nginx', 'Git', 'GitHub Actions', 'S3 storage', 'Stripe', 'Auth & 2FA', 'Prometheus / Grafana', 'Claude Code'],
   },
 ];
 
 export const experience = [
+  {
+    role: 'Freelance Full-Stack Developer',
+    company: 'Upwork',
+    url: 'https://www.upwork.com/',
+    place: 'Remote',
+    period: 'Dec 2026 – Present',
+    points: [
+      'Sole developer of My Lumina for a client in Switzerland: an iOS and Android app for reading and listening to heritage texts, with an admin portal and API.',
+      'Own the architecture, milestone planning and client communication, and deliver each milestone as a working vertical slice from database to app.',
+      'Work with Claude Code as an AI pair programmer, backed by a written decision log, scoped tickets, tests and CI.',
+    ],
+  },
   {
     role: 'Software Engineer',
     company: 'DevXWay',
@@ -83,12 +102,42 @@ export type ProjectLink = { label: string; href: string; kind: 'web' | 'app' | '
 
 export const projects = [
   {
+    name: 'My Lumina',
+    tagline: 'Mobile app for reading and listening to heritage texts',
+    period: 'Dec 2026 – Present',
+    role: 'Sole developer · freelance via Upwork',
+    status: 'In development' as string | null,
+    summary:
+      'An iOS and Android app where people read heritage texts and listen to them as narration, even with the phone locked, plus an admin portal for publishing content. Built for a client in Switzerland.',
+    metric: null as null | { value: string; label: string },
+    gallery: [
+      { src: mlOverview, alt: 'My Lumina design: ten app screens including sign-in, home, library, reader, audio player and subscription' },
+      { src: mlScreens1, alt: 'My Lumina screens: welcome and login, home, library, search and book details' },
+      { src: mlScreens2, alt: 'My Lumina screens: reading mode, reading settings, audio narration, subscription and profile' },
+    ],
+    links: [] as ProjectLink[],
+    points: [
+      'Architecture and all code: Ionic/Angular app for iOS and Android, Angular Material admin portal and NestJS API in one TypeScript monorepo with shared Zod contracts and CI.',
+      'Reader and player that share one paragraph position: read and listen modes, speed, pauses between paragraphs, background music, font size and theme.',
+      'Google and Apple sign-in with API-issued access and refresh tokens kept in the phone’s secure storage, and account deletion with Apple token revocation.',
+      'Admin draft-and-publish workflow for books, chapters and paragraphs, published as static files to S3-compatible storage for fast loading.',
+      'Next: AI import of PDFs with an LLM and human review, AI narration generated per paragraph, RevenueCat subscriptions and AdMob.',
+    ],
+    challenges: [
+      'Narration that keeps playing on a locked phone: wrote a native Capacitor plugin in Java (Media3 ExoPlayer, MediaSessionService) and Swift (AVQueuePlayer, Now Playing), with pauses as native silence so nothing depends on JavaScript while locked, and a second player for background music. Device-tested on Android; iOS in progress.',
+      'Offline-first sync of reading positions and bookmarks across devices with a unit-tested newest-wins merge; paragraph ids stay stable so progress survives text edits.',
+      'Safe editing in the admin portal: versioned saves reject stale changes, and each book tracks whether it is published, has unpublished changes or was withdrawn.',
+    ],
+    stack: ['Ionic', 'Angular', 'Capacitor', 'NestJS', 'PostgreSQL', 'Drizzle', 'Zod', 'Java', 'Swift', 'S3', 'Claude Code'],
+  },
+  {
     name: 'TCG Bulk',
     tagline: 'Reverse marketplace for trading cards',
     period: 'Oct 2021 – Present',
     role: 'Led end-to-end development',
     summary:
       'An international marketplace that connects collectors with verified buyers and stores. Buyers set their own rates, budgets and acceptance criteria; sellers submit bulk cards, singles and sealed products. Live on the web, Android and iOS.',
+    status: null as string | null,
     // Set to e.g. { value: '10,000+', label: 'Google Play downloads' } once confirmed.
     metric: null as null | { value: string; label: string },
     gallery: [
@@ -124,6 +173,7 @@ export const projects = [
     role: 'Full-stack development',
     summary:
       'Users submit unused Pokémon TCG Live codes, see current buying rates, track their submissions and get paid. Available on the web, Android and iOS.',
+    status: null as string | null,
     metric: { value: '100,000+', label: 'Google Play downloads' } as null | { value: string; label: string },
     gallery: [
       { src: spcHome, alt: 'Sell Poke Codes website homepage with app store buttons and phone preview' },
