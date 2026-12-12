@@ -1,0 +1,24 @@
+# Netlify settings for this site. In the Netlify UI set "Base directory" to `cv-v2`.
+# Netlify exposes the site's main address as the URL env var during builds; astro.config.mjs
+# uses it for canonical links, Open Graph tags and the sitemap. Set SITE_URL to override.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Fingerprinted build assets never change: cache them for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

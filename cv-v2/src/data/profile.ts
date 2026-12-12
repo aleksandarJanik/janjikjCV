@@ -9,6 +9,8 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/aleksandar-janjikj-0709a0161/',
   cvFile: '/Aleksandar-Janjikj-CV.pdf',
   availability: 'Open to new full-stack roles',
+  // Other spellings people search for (Cyrillic and without the "j").
+  alternateNames: ['Aleksandar Janjik', 'Александар Јањиќ'],
   headline: 'I build production web and mobile products, from the database to deployment.',
   summary:
     'Full-stack software engineer with 6+ years of experience delivering marketplace and e-commerce systems with TypeScript, Angular, Ionic, NestJS, MongoDB, Redis and OpenSearch. I am comfortable working directly with clients and owning features from architecture through deployment and production support.',
@@ -157,3 +159,14 @@ export const education = [
 
 export const leadership =
   'Represented the sixth generation of FINKI students in 2017, 2018 and 2019 and helped organize the faculty’s employment and internship event.';
+
+// Search-engine and social-preview text.
+export const seo = {
+  title: 'Aleksandar Janjikj | Full-Stack Software Engineer, Skopje',
+  description:
+    'Full-stack software engineer in Skopje with 6+ years building marketplace and e-commerce products with Angular, Ionic, NestJS, MongoDB, Redis and OpenSearch.',
+  ogImage: '/og-image.png',
+  ogImageAlt: 'Aleksandar Janjikj, Full-Stack Software Engineer: TypeScript, Angular, NestJS',
+  portrait: '/aleksandar-janjikj.jpg',
+  locale: 'en_US',
+};
